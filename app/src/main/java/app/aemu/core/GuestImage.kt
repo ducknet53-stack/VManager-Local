@@ -151,8 +151,8 @@ data class VmSettings(
     val splash: String = "",
     /** Size the VM display at exact 1:1 physical pixels (from width x height) when it fits in the window, shrinking proportionally if smaller space is available. */
     val scale1x: Boolean = false,
-    val skipSetupWizard: Boolean = false,
-    val disableGoogleApps: Boolean = false,
+    val skipSetupWizard: Boolean = true,
+    val disableGoogleApps: Boolean = true,
     val mtMode: Int = 0,
     /** старый движок для 2.x (GL через pbuffer, только GLES 1.x) — запасной вариант */
     val legacyEngine: Boolean = false,
@@ -647,7 +647,7 @@ data class VmSettings(
                 splash = o.optString("splash", "").takeIf { it == SplashScreens.NONE || SplashScreens.isOwnFile(it) }.orEmpty(),
                 scale1x = o.optBoolean("scale1x", false),
                 skipSetupWizard = o.optBoolean("skipSetupWizard", d.skipSetupWizard),
-                disableGoogleApps = o.optBoolean("disableGoogleApps", false),
+                disableGoogleApps = o.optBoolean("disableGoogleApps", d.disableGoogleApps),
                 mtMode = o.optInt("mtMode", d.mtMode),
                 legacyEngine = o.optBoolean("legacyEngine", false),
                 ramMb = o.optInt("ramMb", 0),
