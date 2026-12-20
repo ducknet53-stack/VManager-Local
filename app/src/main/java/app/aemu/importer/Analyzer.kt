@@ -146,6 +146,8 @@ class Analyzer(private val ctx: Context, private val paths: VmPaths, private val
             // S6 launcher on 5.x gets a zero-wide item at 540x960/240 and dies in a loop; 720x1280/320 is the smallest
             // screen it was checked on
             density >= 560 && (pick.width < 720 || pick.height < 1280) -> VmSettings(width = 720, height = 1280, density = 320)
+            // VManager: Android 5.1.1 guests run best at 720x1280/320 on modern phones
+            api == 22 -> VmSettings(width = 720, height = 1280, density = 320)
             density <= 160 && pick.height > 800 -> VmSettings(width = 480, height = 800, density = 240)
             // MIUI's live icons (Calendar, Weather: fancy_icons in the icon theme) have pictures for 440/480 only and
             // draw nothing at 240; its phones are xxhdpi
