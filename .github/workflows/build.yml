@@ -1,4 +1,6 @@
 name: Build APK
+permissions:
+  contents: write
 on:
   push:
     branches: [main]
@@ -41,6 +43,17 @@ jobs:
         run: |
           yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses > /dev/null || true
           $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "platforms;android-36" "build-tools;36.0.0"
+      - name: Stable signing key
+        run: |
+          if [ ! -f keystore/debug.keystore ]; then
+            mkdir -p keystore
+            keytool -genkeypair -keystore keystore/debug.keystore -storepass vmanager -keypass vmanager -alias vmanager -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=VManager, O=VManager, C=TR"
+            git config user.name "github-actions"
+            git config user.email "actions@github.com"
+            git add keystore/debug.keystore
+            git commit -m "CI: stable debug signing key" || true
+            git push || true
+          fi
       - name: Build debug APK
         run: |
           chmod +x gradlew
