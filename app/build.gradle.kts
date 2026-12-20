@@ -70,7 +70,7 @@ android {
         //noinspection ExpiredTargetSdkVersion
         targetSdk = 28
         versionCode = 322
-        versionName = "0.1.0" // <AEmulator base>.<Plus release>
+        versionName = "0.2.0" // <AEmulator base>.<Plus release>
         ndk { abiFilters += listOf("arm64-v8a") }
     }
 
