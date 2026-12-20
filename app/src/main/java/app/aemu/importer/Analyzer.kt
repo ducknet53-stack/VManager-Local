@@ -159,7 +159,10 @@ class Analyzer(private val ctx: Context, private val paths: VmPaths, private val
         val bannerSettings = runCatching { File(paths.dir, "boot.img").takeIf { it.isFile }?.readBytes() }.getOrNull()
             ?.let { BootImage.withKernelBanner(baseSettings, it) } ?: baseSettings
         // guest taskbar/navigation bar: yes after import for Android desktop builds, no for everything else (the person can change it)
-        val settings = bannerSettings.copy(guestNavBar = skin == "Desktop")
+        // VManager (2026-12-20): disabling Google apps is only offered up to API 25; on API 26+ it also
+        // disables the Google launcher and the machine boots without a home screen (Nexus/Pixel/NTZ),
+        // so a new machine there starts with Google apps enabled. Saved machines keep their setting.
+        val settings = bannerSettings.copy(guestNavBar = skin == "Desktop", disableGoogleApps = api in 9..25)
 
         writePropsTemplate(deflt, build, api, engine, rc.setprops, arch, buildWins)
 
