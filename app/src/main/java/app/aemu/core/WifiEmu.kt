@@ -17,7 +17,7 @@ import java.util.Properties
  * The host hands its settings over in [FILE], a java.util.Properties file in the guest's /data/system.
  */
 object WifiEmu {
-    const val DEFAULT_SSID = "AEmulator-WiFi"
+    const val DEFAULT_SSID = "VManager-WiFi"
     const val SSID_MAX_BYTES = 32
     const val LONG_SSID_MIN_API = 34
     private const val SSID_MAX_TEXT_UNITS = 32

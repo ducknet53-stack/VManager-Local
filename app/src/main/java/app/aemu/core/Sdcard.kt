@@ -74,7 +74,7 @@ object Sdcard {
         }
         runCatching {
             if (Environment.getExternalStorageState() == Environment.MEDIA_MOUNTED) {
-                tries.add(File(File(Environment.getExternalStorageDirectory(), "AEmulator"), "$safe (${img.id})"))
+                tries.add(File(File(Environment.getExternalStorageDirectory(), "VManager"), "$safe (${img.id})"))
             }
         }
         ctx.getExternalFilesDir(null)?.let { tries.add(File(it, "sdcard-${img.id}")) }

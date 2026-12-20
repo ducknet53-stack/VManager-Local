@@ -13,7 +13,7 @@ class BtEmuState(
     /** Addresses of host devices the guest may see and use; nothing else of the phone's Bluetooth is reachable. */
     val exposedHost: Set<String> = emptySet(),
     val peersEnabled: Boolean = true,
-    val adapterName: String = "AEmulator Bluetooth",
+    val adapterName: String = "VManager Bluetooth",
     /** Blank: derived from the VM slot, so two machines never share an address. */
     val adapterAddress: String = "",
     /** Other VMs this machine is paired with (adapter address to name); saved with the rest, so the pairing outlasts a restart. */
