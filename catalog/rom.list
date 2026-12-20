@@ -3,3 +3,5 @@
 Moto X Style XT1572;5.1.1;AOSP;2;Android 5.1.1 Lollipop, VManager ile test edildi;https://drive.usercontent.google.com/download?id=18n-YrTWHmgvxKCYKLjIlKvw9CM5gE2Ow&export=download&confirm=t
 [Google Pixel];VManager için ikinci sistem;
 Pixel (sailfish);7.1.2;Pixel UI;0;Android 7.1.2 Nougat, test edildi ana ekrana ulaşamadı;https://dl.google.com/dl/android/aosp/sailfish-njh47f-factory-6fd9b2c4.zip
+[Google Nexus];VManager için deneme sistemi;
+Nexus 5X (bullhead);7.1.2;AOSP;-1;Android 7.1.2 Nougat, henüz test edilmedi;https://dl.google.com/dl/android/aosp/bullhead-n2g47f-factory-f5d53a67.zip
