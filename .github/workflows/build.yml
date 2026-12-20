@@ -12,6 +12,31 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+      - name: Cache Gradle
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ hashFiles('**/*.gradle.kts', 'gradle/wrapper/gradle-wrapper.properties') }}
+          restore-keys: gradle-
+      - name: Use Google mirror of Maven Central
+        run: |
+          mkdir -p ~/.gradle
+          cat > ~/.gradle/init.gradle <<'EOF'
+          beforeSettings { settings ->
+              settings.pluginManagement {
+                  repositories {
+                      maven { url 'https://maven-central.storage-download.googleapis.com/maven2' }
+                  }
+              }
+              settings.dependencyResolutionManagement {
+                  repositories {
+                      maven { url 'https://maven-central.storage-download.googleapis.com/maven2' }
+                  }
+              }
+          }
+          EOF
       - name: Install Android SDK packages
         run: |
           yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses > /dev/null || true
@@ -19,7 +44,12 @@ jobs:
       - name: Build debug APK
         run: |
           chmod +x gradlew
-          ./gradlew assembleDebug --stacktrace
+          for i in 1 2 3; do
+            ./gradlew assembleDebug --stacktrace && exit 0
+            echo "Deneme $i basarisiz, 60 sn bekleniyor..."
+            sleep 60
+          done
+          exit 1
       - uses: actions/upload-artifact@v4
         with:
           name: vmanager-debug-apk
