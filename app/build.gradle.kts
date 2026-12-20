@@ -69,12 +69,22 @@ android {
         // 28: гостевые бинарники запускаются из каталога данных приложения (W^X для targetSdk>=29)
         //noinspection ExpiredTargetSdkVersion
         targetSdk = 28
-        versionCode = 322
-        versionName = "0.2.1" // <AEmulator base>.<Plus release>
+        versionCode = 324
+        versionName = "0.3.0" // <AEmulator base>.<Plus release>
         ndk { abiFilters += listOf("arm64-v8a") }
     }
 
     signingConfigs {
+        // VManager: stable debug key so updates install over previous versions
+        getByName("debug") {
+            val ks = rootProject.file("keystore/debug.keystore")
+            if (ks.isFile) {
+                storeFile = ks
+                storePassword = "vmanager"
+                keyAlias = "vmanager"
+                keyPassword = "vmanager"
+            }
+        }
         if (canSign) create("release") {
             storeFile = rootProject.file(signProps.getProperty("storeFile"))
             storePassword = signProps.getProperty("storePassword")
