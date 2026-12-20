@@ -25,12 +25,12 @@ data class CatalogSection(val name: String, val comment: String, val source: Str
 data class RomCatalog(val motd: String, val sections: List<CatalogSection>, val warningLines: List<Int>)
 
 object CatalogUrls {
-    const val DEFAULT = "https://rom-submissions.and-rew-mc7291.workers.dev/api/roms"
+    const val DEFAULT = "https://raw.githubusercontent.com/ducknet53-stack/VManager-Local/main/catalog/rom.list"
     /**
      * Base URL of the ROM-submission worker (no trailing slash). Used for the submit button when the catalog
      * source is not itself the worker's `<base>/api/roms` (e.g. a custom rom.list); blank hides the button then.
      */
-    const val SUBMIT_API_BASE = "https://rom-submissions.and-rew-mc7291.workers.dev"
+    const val SUBMIT_API_BASE = ""
     /** The worker base for [source]: derived from `<base>/api/roms`, else [SUBMIT_API_BASE], else null. */
     fun apiBase(source: String): String? {
         val s = valid(source)?.substringBefore('#')?.substringBefore('?')?.trimEnd('/')
