@@ -51,8 +51,8 @@ sealed interface UpdateState {
 /** Modified for AEmulator Sunset on 2026-09-30: use the fork's releases.
  * Modified for AEmulator Plus on 2026-10-04: use the Plus releases. GPL-3.0; see NOTICE.md. */
 object AppUpdateManager {
-    private const val RELEASES_API = "https://api.github.com/repos/somerandomusernam2/AEmulator-Plus/releases"
-    private const val GITHUB_REPO_URL = "https://github.com/somerandomusernam2/AEmulator-Plus"
+    private const val RELEASES_API = "https://api.github.com/repos/ducknet53-stack/VManager-Local/releases"
+    private const val GITHUB_REPO_URL = "https://github.com/ducknet53-stack/VManager-Local"
 
     /**
      * Запрос к GitHub API для получения информации о последнем релизе с APK-файлом.
@@ -150,7 +150,7 @@ object AppUpdateManager {
         // Очищаем старые apk перед новой загрузкой
         updatesDir.listFiles()?.forEach { if (it.extension.equals("apk", ignoreCase = true)) it.delete() }
 
-        val targetFile = File(updatesDir, "aemulator-plus-${release.versionName}.apk")
+        val targetFile = File(updatesDir, "vmanager-${release.versionName}.apk")
 
         // Fix: cancelling the coroutine did not stop the download. Reads on HttpURLConnection block and ignore
         // coroutine cancellation, so the transfer ran to the end and its progress callbacks flipped the UI back to
