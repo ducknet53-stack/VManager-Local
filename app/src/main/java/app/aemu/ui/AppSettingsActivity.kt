@@ -207,6 +207,13 @@ private fun AppSettings(onBack: () -> Unit, onRestyle: () -> Unit) {
         ) {
             item { AboutCard() }
 
+            item {
+                Section(stringResource(R.string.catalog_title)) {
+                    Row_(Icons.Rounded.List, stringResource(R.string.catalog_open), "") {
+                        ctx.startActivity(Intent(ctx, RomCatalogActivity::class.java))
+                    }
+                }
+            }
 
             item {
                 Section(stringResource(R.string.as_updates)) {
@@ -312,7 +319,7 @@ private fun AppSettings(onBack: () -> Unit, onRestyle: () -> Unit) {
                     Row_(Icons.Rounded.Person, stringResource(R.string.as_author), "ducknet53-stack") { open(Links.AUTHOR) }
                     Row_(Icons.Rounded.History, stringResource(R.string.as_orig), "t.me/istratiit_ech") { open(Links.ORIGINAL) }
                     Row_(Icons.Rounded.Code, stringResource(R.string.as_github), "github.com/ducknet53-stack/VManager-Local") { open(Links.GITHUB) }
-                    Row_(Icons.Rounded.History, stringResource(R.string.as_upstream_row, "AEmulator Plus"), "github.com/somerandomusernam2/AEmulator-Plus") { open(Links.PLUS) }
+                    Row_(Icons.Rounded.History, stringResource(R.string.as_upstream_row, "AEmulator Plus"), "github.com/ducknet53-stack/VManager-Local") { open(Links.PLUS) }
                     Row_(Icons.Rounded.History, stringResource(R.string.as_upstream_row, "AEmulator Sunset"), "github.com/drel4/AEmulator-Sunset") { open(Links.SUNSET) }
                     Row_(Icons.Rounded.History, stringResource(R.string.as_original_row, "AEmulator"), "github.com/uxazu/AEmulator") { open(Links.UPSTREAM) }
                     Row_(Icons.Rounded.Code, stringResource(R.string.as_license_notices), "GPL-3.0") { legalDialog = true }
