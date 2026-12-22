@@ -6,15 +6,15 @@ package app.aemu.core
  *
  * The setting belongs to the machine ([app.aemu.core.VmSettings.screenshotDir]) and is one of:
  *  - [DEFAULT] (""): whatever the app settings say (see [CaptureLocation]);
- *  - [CARD] ("card"): the machine's own card folder, "AEmulator/<ROM folder>/Pictures" in the phone's
+ *  - [CARD] ("card"): the machine's own card folder, "VManager/<ROM folder>/Pictures" in the phone's
  *    storage. The guest sees that folder as its own "Pictures", and it is the place issue #217 asks
- *    for ("AEmulator > [ROM Dir] > Pictures");
+ *    for ("VManager > [ROM Dir] > Pictures");
  *  - [OFF] ("none"): nothing is saved;
  *  - [MACHINE] ("machine"): the machine's own folder inside the app's data directory, which needs no
  *    permission and is removed with the machine;
- *  - [PUBLIC] ("public"): the phone's public "Pictures/AEmulator", where the screenshots went before;
+ *  - [PUBLIC] ("public"): the phone's public "Pictures/VManager", where the screenshots went before;
  *  - anything else: a folder of the person's own choosing under the phone's public "Pictures",
- *    e.g. "AEmulator/Galaxy S3".
+ *    e.g. "VManager/Galaxy S3".
  *
  * Only a relative path is accepted for the last case: the setting may not point outside the folder it
  * belongs to, so "..", an absolute path and a Windows drive are refused and fall back to [DEFAULT].
@@ -23,16 +23,16 @@ package app.aemu.core
 object ScreenshotDest {
     /** the default: the app-wide choice of [CaptureLocation] */
     const val DEFAULT = ""
-    /** the machine's own card folder, "AEmulator/<ROM folder>/Pictures" */
+    /** the machine's own card folder, "VManager/<ROM folder>/Pictures" */
     const val CARD = "card"
     /** nothing is saved */
     const val OFF = "none"
     /** the machine's own folder inside the app's data directory */
     const val MACHINE = "machine"
-    /** the phone's public "Pictures/AEmulator", where the screenshots went before */
+    /** the phone's public "Pictures/VManager", where the screenshots went before */
     const val PUBLIC = "public"
     /** the folder under the phone's Pictures the public destination lives in */
-    const val DEFAULT_FOLDER = "AEmulator"
+    const val DEFAULT_FOLDER = "VManager"
     /** the longest path that is kept */
     const val MAX_LENGTH = 120
 
@@ -66,7 +66,7 @@ object ScreenshotDest {
 
     /**
      * The path of the destination under the phone's public Pictures folder
-     * ("Pictures/AEmulator" and the like), or null when the screenshots do not go there.
+     * ("Pictures/VManager" and the like), or null when the screenshots do not go there.
      */
     fun picturesPath(value: String?): String? {
         val v = normalize(value)
@@ -84,7 +84,7 @@ object ScreenshotDest {
     /** true when the screenshots go into the machine's own folder inside the app */
     fun isMachine(value: String?) = normalize(value) == MACHINE
 
-    /** true when the screenshots go into the phone's public "Pictures/AEmulator" */
+    /** true when the screenshots go into the phone's public "Pictures/VManager" */
     fun isPublic(value: String?) = normalize(value) == PUBLIC
 
     /** true when the screenshots go into the machine's own card folder */
@@ -99,7 +99,7 @@ object ScreenshotDest {
         OFF -> "not saved"
         MACHINE -> "the machine's folder"
         DEFAULT -> "as in the app settings"
-        CARD -> if (romDir.isNullOrEmpty()) "the machine's card folder" else "AEmulator/$romDir/Pictures"
+        CARD -> if (romDir.isNullOrEmpty()) "the machine's card folder" else "VManager/$romDir/Pictures"
         PUBLIC -> DEFAULT_FOLDER
         else -> normalize(value)
     }

@@ -52,7 +52,7 @@ fun CaptureLocationSetting(kind: Kind) {
     var open by remember { mutableStateOf(false) }
     val shot = kind == Kind.SCREENSHOT
     val phone = "/sdcard/${kind.phoneRel}"
-    val guest = "AEmulator/<${stringResource(R.string.cap_machine)}>/${kind.guestRel}"
+    val guest = "VManager/<${stringResource(R.string.cap_machine)}>/${kind.guestRel}"
 
     ListItem(
         headlineContent = { Text(stringResource(if (shot) R.string.cap_screenshots_title else R.string.cap_videos_title)) },

@@ -21,14 +21,14 @@ import java.util.zip.CRC32
 
 /**
  * Screenshot of the running guest from the raw framebuffer instead of `screencap`:
- *   adb pull /dev/graphics/fb0 /sdcard/Pictures/AEmulator/temp-<timestamp>-fb0.raw
+ *   adb pull /dev/graphics/fb0 /sdcard/Pictures/VManager/temp-<timestamp>-fb0.raw
  *   convert the raw pixels (RGB565 by default) to PNG, 320 dpi
- *   delete the temporary .raw, keep /sdcard/Pictures/AEmulator/<timestamp>-<VM id>.png
+ *   delete the temporary .raw, keep /sdcard/Pictures/VManager/<timestamp>-<VM id>.png
  */
 object Screenshot {
     private const val DPI = 320
 
-    /** /sdcard/Pictures/AEmulator on the phone */
+    /** /sdcard/Pictures/VManager on the phone */
     fun phoneDir(): File = CaptureLocation.phoneTarget(CaptureLocation.Kind.SCREENSHOT).dir
 
     /**

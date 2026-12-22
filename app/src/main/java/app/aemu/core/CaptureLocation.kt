@@ -7,8 +7,8 @@ import java.io.File
 
 /**
  * Where screenshots and screen recordings are saved. Two separate choices, one for each kind:
- *  - [Mode.PHONE]  (default) Pictures/AEmulator for screenshots, Videos/AEmulator for recordings, in the phone's shared storage;
- *  - [Mode.GUEST]  the machine's own card folder: AEmulator/<machine>/Pictures/AEmulator (screenshots) or .../Videos/AEmulator;
+ *  - [Mode.PHONE]  (default) Pictures/VManager for screenshots, Videos/VManager for recordings, in the phone's shared storage;
+ *  - [Mode.GUEST]  the machine's own card folder: VManager/<machine>/Pictures/VManager (screenshots) or .../Videos/VManager;
  *  - [Mode.CUSTOM] a folder the person typed or picked ([Choice.path]).
  *
  * Each machine runs in a process of its own, so the choice lives in an atomic file (like [app.aemu.AppPrefs.hostUiOptions]) and is
@@ -17,8 +17,8 @@ import java.io.File
 object CaptureLocation {
     enum class Kind(val key: String, val phoneRel: String, val guestRel: String, val mediaRel: String) {
         // [mediaRel] is only for the MediaStore fallback (no all-files access): its video collection accepts Movies, not "Videos"
-        SCREENSHOT("screenshot", "Pictures/AEmulator", "Pictures/AEmulator", "Pictures/AEmulator"),
-        VIDEO("video", "Videos/AEmulator", "Videos/AEmulator", "Movies/AEmulator"),
+        SCREENSHOT("screenshot", "Pictures/VManager", "Pictures/VManager", "Pictures/VManager"),
+        VIDEO("video", "Videos/VManager", "Videos/VManager", "Movies/VManager"),
     }
 
     enum class Mode { PHONE, GUEST, CUSTOM }
@@ -62,7 +62,7 @@ object CaptureLocation {
     /** The phone's own folder for [kind]. */
     fun phoneTarget(kind: Kind): Target {
         val dir = when (kind) {
-            Kind.SCREENSHOT -> File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_PICTURES), "AEmulator")
+            Kind.SCREENSHOT -> File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_PICTURES), "VManager")
             Kind.VIDEO -> File(Environment.getExternalStorageDirectory(), kind.phoneRel)
         }
         return Target(dir, "/sdcard/${kind.phoneRel}", kind.mediaRel)

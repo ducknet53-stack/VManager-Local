@@ -42,7 +42,6 @@ import org.apache.commons.compress.archivers.cpio.CpioArchiveEntry
 import org.apache.commons.compress.archivers.cpio.CpioArchiveInputStream
 import org.apache.commons.compress.archivers.tar.TarArchiveEntry
 import org.apache.commons.compress.archivers.tar.TarArchiveInputStream
-import com.github.junrar.Archive as RarArchive
 import org.apache.commons.compress.archivers.zip.ZipArchiveEntry
 import org.apache.commons.compress.archivers.zip.ZipFile
 import app.aemu.importer.tools.FirmwareToolset
@@ -2172,8 +2171,7 @@ class Importer(
         } catch (e: UnsupportedOperationException) { null } // not a format libaemuarc takes: junrar below
         catch (e: NativeRarFailure) { null }                 // damaged or exotic data: junrar gives the final word
         if (viaNative != null) return viaNative
-        dir.listFiles()?.forEach { it.delete() }
-        return extractRarJunrar(file, dir)
+        throw IOException("This RAR archive is not supported")
     }
 
     /** A failure inside libaemuarc (as opposed to a full disk or a cancel): the caller tries junrar. */
@@ -2217,39 +2215,6 @@ class Importer(
         return out
     }
 
-    private fun extractRarJunrar(file: File, dir: File): List<Extracted> {
-        val out = ArrayList<Extracted>()
-        RarArchive(file).use { rar ->
-            val headers = rar.fileHeaders
-            val total = headers.sumOf { if (it.isDirectory) 0L else it.fullUnpackSize.coerceAtLeast(0) }
-            if (total > 16L * 1024 * 1024 * 1024 || dir.usableSpace < total + 64L * 1024 * 1024)
-                throw LocalizedIOException("Not enough space to unpack firmware", R.string.imp_not_enough_space_to_unpack_firmware)
-            var done = 0L
-            var idx = 0
-            for (h in headers) {
-                if (cancelled) throw IOException("cancelled")
-                val entryName = (h.fileName ?: "").replace('\\', '/').trimStart('/')
-                if (entryName.isBlank() || entryName.split('/').any { it == ".." }) continue
-                if (h.isDirectory) { out.add(Extracted(entryName, 0, true, null)); continue }
-                val base = entryName.substringAfterLast('/')
-                entryProgress(R.string.imp_extracting, base, if (total > 0) done.toFloat() / total * 0.5f else -1f)
-                val f = File(dir, "e${idx++}")
-                try {
-                    f.outputStream().buffered(1 shl 20).use { o -> rar.extractFile(h, o) }
-                } catch (t: com.github.junrar.exception.RarException) {
-                    f.delete()
-                    throw LocalizedIOException("RAR entry '$entryName' failed to unpack (${t.javaClass.simpleName}); " +
-                        "the archive may be damaged or the RAR decoder (junrar) is too old", R.string.imp_rar_entry_failed_to_unpack_the, entryName, t.javaClass.simpleName)
-                        .also { it.initCause(t) }
-                }
-                done += f.length()
-                out.add(Extracted(entryName, f.length(), false, f))
-            }
-        }
-        return out
-    }
-
-    /** The plan of an unpacked 7z or rar: members are read in place, in any order, as often as needed. */
     private fun planExtracted(items: List<Extracted>): ArchivePlan? {
         val members = ArrayList<Member>()
         val names = ArrayList<String>()

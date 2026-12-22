@@ -482,6 +482,36 @@ class TreeFixer(
         if (n > 0) log("oat files write-protected: $n")
     }
 
+    /**
+     * VManager NTZ (2026-12-20): the NTZ machine (catalog "NTZ (Pixel 2 tabanlı)", Pixel 2 walleye
+     * Android 9 build PQ3A.190801.002) boots with VManager's own NTZ boot animation instead of the
+     * stock Pixel one. Runs at every start so a machine imported before this existed picks it up too;
+     * only that machine is touched (matched by name, or by the exact catalog firmware identity).
+     */
+    private fun ntzBootAnimation() {
+        val isNtz = img.name.contains("NTZ", ignoreCase = true) ||
+            (img.api == 28 && img.model.equals("Pixel 2", ignoreCase = true) &&
+                img.buildId.startsWith("PQ3A.190801", ignoreCase = true))
+        if (!isNtz) return
+        runCatching {
+            val bytes = ctx.assets.open("ntz/bootanimation.zip").use { it.readBytes() }
+            // bootanimation looks in /product/media, /oem/media, then /system/media; cover every
+            // media folder this tree actually has, and always the system one
+            val dirs = listOf("system/media", "product/media", "system/product/media", "oem/media")
+                .map { File(root, it) }
+                .filter { it.isDirectory || it.path.endsWith("system/media") }
+            for (dir in dirs) {
+                val dst = File(dir, "bootanimation.zip")
+                if (dst.isFile && dst.length() == bytes.size.toLong()) continue
+                dir.mkdirs()
+                if (dst.exists()) dst.setWritable(true, false)
+                dst.writeBytes(bytes)
+                dst.setReadable(true, false)
+                log("NTZ boot animation installed: ${dst.relativeTo(root).path}")
+            }
+        }.onFailure { log("NTZ boot animation: ${it.message}") }
+    }
+
     fun fixup(owners: Boolean = true) {
         FileProbe.use(File(paths.bin, "probe-cache.txt"))
         try { fixupSteps(owners) } finally { FileProbe.save() }
@@ -504,6 +534,7 @@ class TreeFixer(
             .onFailure { log("product overlay: ${it.message}") }
         timed("restoreHypervGraphics") { restoreHypervGraphics() }
         timed("restoreGpuPerformanceHal") { restoreGpuPerformanceHal() }
+        timed("ntzBootAnimation") { ntzBootAnimation() }
         timed("installEngineFiles") { installEngineFiles() }
         timed("installSensorHal") { installSensorHal() }
         timed("parkSensorsMultiHalConfig") { parkSensorsMultiHalConfig() }

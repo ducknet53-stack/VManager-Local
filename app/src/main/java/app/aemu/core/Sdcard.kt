@@ -72,7 +72,7 @@ object Sdcard {
 
     /** the card folder of [img] in the phone's storage ("AEmulator/<name> (<id>)"), whether it exists or not */
     fun cardFolder(img: GuestImage): File? = runCatching {
-        File(File(Environment.getExternalStorageDirectory(), "AEmulator"), cardFolderName(img))
+        File(File(Environment.getExternalStorageDirectory(), "VManager"), cardFolderName(img))
     }.getOrNull()
 
     private fun choose(ctx: Context, img: GuestImage, log: (String) -> Unit): File? {
@@ -85,7 +85,7 @@ object Sdcard {
         }
         runCatching {
             if (Environment.getExternalStorageState() == Environment.MEDIA_MOUNTED) {
-                tries.add(File(File(Environment.getExternalStorageDirectory(), "AEmulator"), cardFolderName(img)))
+                tries.add(File(File(Environment.getExternalStorageDirectory(), "VManager"), cardFolderName(img)))
             }
         }
         ctx.getExternalFilesDir(null)?.let { tries.add(File(it, "sdcard-${img.id}")) }
